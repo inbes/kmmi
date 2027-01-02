@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Training — KMMI Academy (kmmi.co.id)</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="header-slot"></div>
+
+  <section class="sub-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Jadwal Training</div>
+      <h1>Jadwal Pelatihan &amp; Sertifikasi</h1>
+      <p>Daftar jadwal training aktif yang terhubung langsung dengan artikel materi di menu <strong>Pelatihan</strong> dan asisten AI <strong>KMMI Online</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-info" style="margin-bottom:20px;">
+        Saat ini baru <strong>1 konten artikel</strong> yang telah dimigrasi dari web lama (<strong>Pelatihan dan Sertifikasi Operator Excavator</strong>) dan otomatis tampil di tabel jadwal ini. Materi PJK3 lainnya akan otomatis muncul di sini begitu artikelnya ditambahkan ke <code>assets/js/data-kmmi.js</code>.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Program Pelatihan</th>
+              <th>Kategori</th>
+              <th>Durasi &amp; Metode</th>
+              <th>Jadwal &amp; Lokasi</th>
+              <th>Harga</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:26px;" class="grid-3" id="scheduleCards"></div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="assets/js/data-kmmi.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/kmmi-chat-widget.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const d = window.KMMI_SITE_DATA;
+      const esc = window.KMMISite.esc;
+
+      document.getElementById("scheduleBody").innerHTML = d.activeTrainings.map((t) => {
+        const wa = window.KMMISite.waUrl("Halo Admin KMMI, saya ingin mendaftar jadwal *" + t.title + "* (" + t.price + "). Mohon info tanggal batch terdekat.");
+        return `
+          <tr>
+            <td><strong><a href="${esc(t.detailUrl)}" style="color:var(--blue);text-decoration:none;">${esc(t.title)}</a></strong><br><span class="badge badge-green" style="margin-top:4px;">${esc(t.certifier)}</span></td>
+            <td>${esc(t.category)}</td>
+            <td>${esc(t.duration)}<br><small style="color:var(--muted);">${esc(t.method)}</small></td>
+            <td>${esc(t.schedule)}<br><small style="color:var(--muted);">${esc(t.location)}</small></td>
+            <td><strong style="color:var(--green-dark);">${esc(t.price)}</strong></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a class="btn btn-blue btn-sm" href="${esc(t.detailUrl)}">Artikel</a>
+                <a class="btn btn-green btn-sm" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Daftar WA</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("scheduleCards").innerHTML = d.activeTrainings.map((t) => {
+        const wa = window.KMMISite.waUrl("Halo Admin KMMI, saya ingin mendaftar *" + t.title + "* (" + t.price + ").");
+        return `
+          <article class="course-card" style="border:2px solid #86efac;">
+            <div class="course-thumb" style="background:linear-gradient(135deg,#166534,#00579e);">
+              <span class="thumb-tag">✓ JADWAL AKTIF</span>
+              <div class="thumb-ico">🚜</div>
+              <strong style="font-size:12px;">${esc(t.certifier)}</strong>
+            </div>
+            <div class="course-body">
+              <h3>${esc(t.title)}</h3>
+              <div class="course-date">${esc(t.duration)}</div>
+              <div class="course-price">${esc(t.price)}</div>
+              <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">${esc(t.priceNote)}</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <a class="btn btn-blue btn-sm" href="${esc(t.detailUrl)}">Baca Artikel</a>
+                <a class="btn btn-green btn-sm" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Join WA</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelatihan &amp; Jasa Layanan KMMI — kmmi.co.id</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="header-slot"></div>
+
+  <section class="sub-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Pelatihan &amp; Jasa Layanan KMMI</div>
+      <h1>Jasa / Layanan &amp; Program Pelatihan KMMI</h1>
+      <p>Daftar kategori layanan resmi diambil dari website lama <em>kmmigroup.com (jasa-layanan-kami.html)</em>. Pilih salah satu kategori untuk melihat sub-menu materi pelatihan.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col-layout">
+      <div>
+        <div class="notice-info" style="margin-bottom:20px;">
+          <strong>Alur Demo (1 Konten Lengkap Pertama):</strong>
+          Klik <strong>PJK3 Kemnakertrans R.I</strong> → lalu klik <strong>Pelatihan dan Sertifikasi Operator Excavator</strong> untuk membaca artikel lengkap hasil salin dari web lama yang juga terhubung ke menu <strong>Jadwal Training</strong>.
+        </div>
+        <div class="grid-2" id="serviceGrid"></div>
+      </div>
+
+      <aside class="sticky-side">
+        <div class="white-card" style="margin-bottom:16px;">
+          <h3 class="card-heading" style="font-size:15px;">Bidang PJK3 (Quick Links)</h3>
+          <div id="sidebarPjk3" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div class="white-card" style="background:linear-gradient(135deg,#00579e,#134d66);color:#fff;">
+          <h3 style="margin:0 0 6px;font-size:15px;">Butuh Info Cepat?</h3>
+          <p style="margin:0 0 12px;font-size:12.5px;color:#e0f2fe;">Tanyakan jadwal, harga, atau syarat pelatihan melalui AI Chat atau WhatsApp Sales.</p>
+          <button class="btn btn-green btn-full btn-sm" type="button" onclick="window.KMMIChat.open()">💬 Tanya KMMI AI</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="assets/js/data-kmmi.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/kmmi-chat-widget.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const d = window.KMMI_SITE_DATA;
+      const esc = window.KMMISite.esc;
+
+      document.getElementById("serviceGrid").innerHTML = d.serviceCategories.map((c) => {
+        const actionBtn = c.active && c.url
+          ? `<a class="btn btn-blue btn-sm btn-full" href="${esc(c.url)}">Buka Sub-Menu →</a>`
+          : `<a class="btn btn-blue-outline btn-sm btn-full" href="${esc(window.KMMISite.waUrl("Halo Admin KMMI, saya ingin bertanya tentang layanan: " + c.title))}" target="_blank" rel="noopener noreferrer">Tanya Admin WA</a>`;
+        const refLink = c.oldUrl
+          ? `<a href="${esc(c.oldUrl)}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;font-size:11px;color:var(--muted);margin-top:6px;text-decoration:none;">Sumber web lama ↗</a>`
+          : "";
+        return `
+          <article class="white-card" style="display:flex;flex-direction:column;justify-content:space-between;${c.active ? "border:1.5px solid #86efac;" : ""}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <div class="feat-box" style="margin:0;width:48px;height:48px;font-size:22px;">${c.icon}</div>
+                <span class="badge ${c.active ? "badge-green" : "badge-gray"}">${esc(c.badge)}</span>
+              </div>
+              <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--blue);">${esc(c.title)}</h3>
+              <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">${esc(c.desc)}</p>
+            </div>
+            <div>${actionBtn}${refLink}</div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("sidebarPjk3").innerHTML = d.pjk3SidebarLinks.map((l) => `
+        <a href="pjk3-kemnaker-ri.html${esc(l.anchor)}" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--blue);padding:8px 10px;background:var(--blue-soft);border-radius:8px;">
+          › ${esc(l.label)}
+        </a>
+      `).join("");
+    });
+  </script>
+</body>
+</html>
